@@ -277,9 +277,19 @@ class AppState extends ChangeNotifier {
 
   Future<void> openImage() => _guard(() async {
         final im = await _pick();
-        if (im == null) return;
-        _start(Doc(im.toRgb(), linear: _looksLinear(im)));
-        if (easy) await _autoProcess();
+        if (im != null) await _use(im);
+      });
+
+  Future<void> _use(Img im) async {
+    _start(Doc(im.toRgb(), linear: _looksLinear(im)));
+    if (easy) await _autoProcess();
+  }
+
+  /// Opens an image that is already in memory.
+  Future<void> openPixels(Img im, String name) => _guard(() async {
+        fileName = name;
+        _shallow = false;
+        await _use(im);
       });
 
   Future<void> openSlot(String band) => _guard(() async {
