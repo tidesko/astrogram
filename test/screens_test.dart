@@ -63,6 +63,7 @@ void main() {
       expect(state.after, isNotNull);
 
       await tester.ensureVisible(find.text('More palettes'));
+      await tester.pump();
       await tester.tap(find.text('More palettes'));
       await settle();
       expect(find.text('Fewer palettes'), findsOneWidget);

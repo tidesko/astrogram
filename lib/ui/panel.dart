@@ -337,17 +337,20 @@ class _ProcPanel extends StatelessWidget {
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-        child: Row(children: [
+        // Wraps onto a second line when large text needs the room.
+        child: Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
           TextButton(
             onPressed: busy ? null : () => state.goTo(state.step + 1),
             child: const Text('Skip'),
           ),
-          const Spacer(),
           OutlinedButton(
             onPressed: can ? () => state.applyCurrent(advance: false) : null,
             child: const Text('Apply'),
           ),
-          const SizedBox(width: 8),
           FilledButton(
             onPressed: can ? () => state.applyCurrent(advance: true) : null,
             child: const Text('Apply, next'),
